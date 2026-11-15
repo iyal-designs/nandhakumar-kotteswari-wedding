@@ -951,6 +951,21 @@ function openEnvelope() {
       container.prepend(wishItem);
       e.target.reset();
     }
+          document.addEventListener('DOMContentLoaded', () => {
+      const bgMusic = document.querySelector('audio'); 
+      if (bgMusic) {
+        bgMusic.play().catch(() => {
+          const startAudioOnInteract = () => {
+            bgMusic.play();
+            document.removeEventListener('click', startAudioOnInteract);
+            document.removeEventListener('touchstart', startAudioOnInteract);
+          };
+          document.addEventListener('click', startAudioOnInteract);
+          document.addEventListener('touchstart', startAudioOnInteract);
+        });
+      }
+    });
+
   </script>
 </body>
 </html>
